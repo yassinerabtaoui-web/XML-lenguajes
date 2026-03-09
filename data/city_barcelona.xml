@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ciudad id="BCN" nombre="Barcelona" pais="Espanya" any="2024">
+  <metadades>
+    <poblacio_total>1636762</poblacio_total>
+    <area_km2>101.9</area_km2>
+    <altitud_m>12</altitud_m>
+    <latitud>41.3851</latitud>
+    <longitud>2.1734</longitud>
+    <idioma>Catala / Castella</idioma>
+    <moneda>EUR</moneda>
+  </metadades>
+  <districtes>
+    <districte id="D01">
+      <nom>Ciutat Vella</nom>
+      <poblacio>102441</poblacio>
+      <area_km2>4.49</area_km2>
+      <zona>historica</zona>
+      <color>#FF6B35</color>
+    </districte>
+    <districte id="D02">
+      <nom>Eixample</nom>
+      <poblacio>262488</poblacio>
+      <area_km2>7.46</area_km2>
+      <zona>residencial</zona>
+      <color>#4ECDC4</color>
+    </districte>
+    <districte id="D03">
+      <nom>Sants-Montjuic</nom>
+      <poblacio>181129</poblacio>
+      <area_km2>21.35</area_km2>
+      <zona>industrial</zona>
+      <color>#45B7D1</color>
+    </districte>
+    <districte id="D04">
+      <nom>Les Corts</nom>
+      <poblacio>81683</poblacio>
+      <area_km2>6.04</area_km2>
+      <zona>residencial</zona>
+      <color>#96CEB4</color>
+    </districte>
+    <districte id="D05">
+      <nom>Sarria-Sant Gervasi</nom>
+      <poblacio>148046</poblacio>
+      <area_km2>20.09</area_km2>
+      <zona>residencial_alt</zona>
+      <color>#FFEAA7</color>
+    </districte>
+    <districte id="D06">
+      <nom>Gracia</nom>
+      <poblacio>121773</poblacio>
+      <area_km2>4.19</area_km2>
+      <zona>cultural</zona>
+      <color>#DDA0DD</color>
+    </districte>
+    <districte id="D07">
+      <nom>Horta-Guinardo</nom>
+      <poblacio>167945</poblacio>
+      <area_km2>11.95</area_km2>
+      <zona>residencial</zona>
+      <color>#98D8C8</color>
+    </districte>
+    <districte id="D08">
+      <nom>Nou Barris</nom>
+      <poblacio>166202</poblacio>
+      <area_km2>8.07</area_km2>
+      <zona>periferia</zona>
+      <color>#F7DC6F</color>
+    </districte>
+  </districtes>
+  <punts_interes>
+    <poi id="P01" tipus="monument">
+      <nom>Sagrada Familia</nom>
+      <latitud>41.4036</latitud>
+      <longitud>2.1744</longitud>
+      <visitants_any>4500000</visitants_any>
+      <preu_entrada_eur>26</preu_entrada_eur>
+    </poi>
+    <poi id="P02" tipus="museu">
+      <nom>Museu Picasso</nom>
+      <latitud>41.3851</latitud>
+      <longitud>2.1807</longitud>
+      <visitants_any>950000</visitants_any>
+      <preu_entrada_eur>12</preu_entrada_eur>
+    </poi>
+    <poi id="P03" tipus="parc">
+      <nom>Park Guell</nom>
+      <latitud>41.4145</latitud>
+      <longitud>2.1527</longitud>
+      <visitants_any>3200000</visitants_any>
+      <preu_entrada_eur>10</preu_entrada_eur>
+    </poi>
+    <poi id="P04" tipus="platja">
+      <nom>Barceloneta</nom>
+      <latitud>41.3776</latitud>
+      <longitud>2.1924</longitud>
+      <visitants_any>7000000</visitants_any>
+      <preu_entrada_eur>0</preu_entrada_eur>
+    </poi>
+    <poi id="P05" tipus="monument">
+      <nom>La Pedrera</nom>
+      <latitud>41.3954</latitud>
+      <longitud>2.1619</longitud>
+      <visitants_any>1100000</visitants_any>
+      <preu_entrada_eur>22</preu_entrada_eur>
+    </poi>
+  </punts_interes>
+</ciudad>

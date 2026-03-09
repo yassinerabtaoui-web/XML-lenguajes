@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ciudad id="VLC" nombre="Valencia" pais="Espanya" any="2024">
+  <metadades>
+    <poblacio_total>800666</poblacio_total>
+    <area_km2>134.65</area_km2>
+    <altitud_m>15</altitud_m>
+    <latitud>39.4699</latitud>
+    <longitud>-0.3763</longitud>
+    <idioma>Valencia / Castella</idioma>
+    <moneda>EUR</moneda>
+  </metadades>
+  <districtes>
+    <districte id="D01">
+      <nom>Ciutat Vella</nom>
+      <poblacio>27430</poblacio>
+      <area_km2>1.76</area_km2>
+      <zona>historica</zona>
+      <color>#FF6B35</color>
+    </districte>
+    <districte id="D02">
+      <nom>L'Eixample</nom>
+      <poblacio>44390</poblacio>
+      <area_km2>2.84</area_km2>
+      <zona>residencial</zona>
+      <color>#4ECDC4</color>
+    </districte>
+    <districte id="D03">
+      <nom>Extramurs</nom>
+      <poblacio>50225</poblacio>
+      <area_km2>2.54</area_km2>
+      <zona>residencial</zona>
+      <color>#45B7D1</color>
+    </districte>
+    <districte id="D04">
+      <nom>Campanar</nom>
+      <poblacio>43640</poblacio>
+      <area_km2>6.36</area_km2>
+      <zona>residencial</zona>
+      <color>#96CEB4</color>
+    </districte>
+    <districte id="D05">
+      <nom>La Saidia</nom>
+      <poblacio>48520</poblacio>
+      <area_km2>2.75</area_km2>
+      <zona>residencial</zona>
+      <color>#FFEAA7</color>
+    </districte>
+    <districte id="D06">
+      <nom>El Pla del Real</nom>
+      <poblacio>32110</poblacio>
+      <area_km2>2.48</area_km2>
+      <zona>cultural</zona>
+      <color>#DDA0DD</color>
+    </districte>
+  </districtes>
+  <punts_interes>
+    <poi id="P01" tipus="museu">
+      <nom>Ciutat de les Arts i les Ciencies</nom>
+      <latitud>39.4545</latitud>
+      <longitud>-0.3502</longitud>
+      <visitants_any>2800000</visitants_any>
+      <preu_entrada_eur>38</preu_entrada_eur>
+    </poi>
+    <poi id="P02" tipus="monument">
+      <nom>La Lonja de la Seda</nom>
+      <latitud>39.4738</latitud>
+      <longitud>-0.3789</longitud>
+      <visitants_any>420000</visitants_any>
+      <preu_entrada_eur>2</preu_entrada_eur>
+    </poi>
+    <poi id="P03" tipus="parc">
+      <nom>Jardi del Turia</nom>
+      <latitud>39.4771</latitud>
+      <longitud>-0.3682</longitud>
+      <visitants_any>5000000</visitants_any>
+      <preu_entrada_eur>0</preu_entrada_eur>
+    </poi>
+    <poi id="P04" tipus="platja">
+      <nom>Playa de la Malvarrosa</nom>
+      <latitud>39.4852</latitud>
+      <longitud>-0.3254</longitud>
+      <visitants_any>4500000</visitants_any>
+      <preu_entrada_eur>0</preu_entrada_eur>
+    </poi>
+  </punts_interes>
+</ciudad>

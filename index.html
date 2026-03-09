@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCity Viewer — Visualitzador de Dades Urbanes 3D</title>
+  <meta name="description" content="Aplicació interactiva per explorar ciutats, rutes i infraestructures en 3D a partir de fitxers XML. Càlculs, filtres, comparatives i simulacions." />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Three.js via jsDelivr CDN (0.152.2 has confirmed /build/three.min.js path) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script>
+    // Fallback: if jsDelivr failed, try unpkg
+    if (!window.THREE) {
+      document.write('<script src="https://unpkg.com/three@0.152.2/build/three.min.js"><\/script>');
+    }
+  </script>
+  <!-- OrbitControls patch: inject as THREE.OrbitControls -->
+  <script>
+    // Minimal OrbitControls shim (bundled inline for CDN compat)
+    (function() {
+      'use strict';
+      const THREE = window.THREE;
+      if (!THREE) return;
+
+      class OrbitControls {
+        constructor(camera, domElement) {
+          this.camera = camera;
+          this.domElement = domElement;
+          this.enableDamping = false;
+          this.dampingFactor = 0.05;
+          this.minDistance = 1;
+          this.maxDistance = 500;
+          this.maxPolarAngle = Math.PI;
+          this.target = new THREE.Vector3();
+
+          this._spherical = new THREE.Spherical();
+          this._sphericalDelta = new THREE.Spherical();
+          this._scale = 1;
+          this._panOffset = new THREE.Vector3();
+          this._isPointerDown = false;
+          this._prevPointer = { x: 0, y: 0 };
+          this._button = -1;
+
+          this._onPointerDown = this._onPointerDown.bind(this);
+          this._onPointerMove = this._onPointerMove.bind(this);
+          this._onPointerUp = this._onPointerUp.bind(this);
+          this._onWheel = this._onWheel.bind(this);
+
+          domElement.addEventListener('pointerdown', this._onPointerDown);
+          domElement.addEventListener('pointerup', this._onPointerUp);
+          domElement.addEventListener('pointermove', this._onPointerMove);
+          domElement.addEventListener('wheel', this._onWheel, { passive: false });
+
+          // Init spherical from camera position
+          const offset = camera.position.clone().sub(this.target);
+          this._spherical.setFromVector3(offset);
+        }
+
+        _onPointerDown(e) {
+          this._isPointerDown = true;
+          this._button = e.button;
+          this._prevPointer = { x: e.clientX, y: e.clientY };
+          this.domElement.setPointerCapture(e.pointerId);
+        }
+        _onPointerUp() { this._isPointerDown = false; }
+        _onPointerMove(e) {
+          if (!this._isPointerDown) return;
+          const dx = e.clientX - this._prevPointer.x;
+          const dy = e.clientY - this._prevPointer.y;
+          this._prevPointer = { x: e.clientX, y: e.clientY };
+
+          const el = this.domElement;
+          if (this._button === 0) {
+            // Orbit
+            this._sphericalDelta.theta -= 2 * Math.PI * dx / el.clientWidth;
+            this._sphericalDelta.phi   -= 2 * Math.PI * dy / el.clientHeight;
+          } else if (this._button === 2) {
+            // Pan
+            const dist = this.camera.position.distanceTo(this.target);
+            const panX = -(dx / el.clientWidth)  * dist * 1.5;
+            const panY =  (dy / el.clientHeight) * dist * 1.5;
+            const right  = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 0);
+            const up     = new THREE.Vector3().setFromMatrixColumn(this.camera.matrix, 1);
+            this._panOffset.addScaledVector(right, panX);
+            this._panOffset.addScaledVector(up, panY);
+          }
+        }
+        _onWheel(e) {
+          e.preventDefault();
+          this._scale *= e.deltaY > 0 ? 1.1 : 0.9;
+        }
+
+        update() {
+          const offset = new THREE.Vector3();
+          const quat = new THREE.Quaternion().setFromUnitVectors(
+            this.camera.up, new THREE.Vector3(0, 1, 0)
+          );
+          const quatInv = quat.clone().invert();
+
+          offset.copy(this.camera.position).sub(this.target);
+          offset.applyQuaternion(quat);
+          this._spherical.setFromVector3(offset);
+
+          if (this.enableDamping) {
+            this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor;
+            this._spherical.phi   += this._sphericalDelta.phi   * this.dampingFactor;
+          } else {
+            this._spherical.theta += this._sphericalDelta.theta;
+            this._spherical.phi   += this._sphericalDelta.phi;
+            this._sphericalDelta.set(0, 0, 0);
+          }
+
+          this._spherical.phi = Math.max(0.01, Math.min(this.maxPolarAngle, this._spherical.phi));
+          this._spherical.radius *= this._scale;
+          this._spherical.radius = Math.max(this.minDistance, Math.min(this.maxDistance, this._spherical.radius));
+          this._scale = 1;
+
+          this.target.add(this._panOffset);
+          this._panOffset.set(0, 0, 0);
+
+          offset.setFromSpherical(this._spherical);
+          offset.applyQuaternion(quatInv);
+          this.camera.position.copy(this.target).add(offset);
+          this.camera.lookAt(this.target);
+
+          if (this.enableDamping) {
+            this._sphericalDelta.theta *= (1 - this.dampingFactor);
+            this._sphericalDelta.phi   *= (1 - this.dampingFactor);
+          }
+        }
+
+        dispose() {
+          this.domElement.removeEventListener('pointerdown', this._onPointerDown);
+          this.domElement.removeEventListener('pointerup', this._onPointerUp);
+          this.domElement.removeEventListener('pointermove', this._onPointerMove);
+          this.domElement.removeEventListener('wheel', this._onWheel);
+        }
+      }
+
+      THREE.OrbitControls = OrbitControls;
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Header ────────────────────────────────────── -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🏙️</div>
+        <div class="logo-text">Smart<span>City</span> Viewer</div>
+      </div>
+      <span class="mode-display" id="mode-label">🚆 Mobilitat</span>
+      <div class="header-divider"></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="night-btn" title="Mode nit / dia">🌙</button>
+      </div>
+    </header>
+
+    <!-- ── Left Sidebar ───────────────────────────────── -->
+    <aside class="sidebar-left">
+
+      <!-- Mode buttons -->
+      <div class="panel-section">
+        <div class="section-title">Mode temàtic</div>
+        <div id="mode-buttons"></div>
+      </div>
+
+      <!-- Load samples -->
+      <div class="panel-section">
+        <div class="section-title">Carregar mostra (A)</div>
+        <div id="sample-list"></div>
+      </div>
+
+      <!-- Upload -->
+      <div class="panel-section">
+        <div class="section-title">Puja el teu XML</div>
+        <div class="upload-area">
+          <button class="upload-btn" id="upload-btn">📂 Seleccionar fitxer XML</button>
+          <div id="drop-zone">Arrossega un fitxer XML aquí</div>
+          <input type="file" id="file-input" accept=".xml" style="display:none" />
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="panel-section">
+        <div class="section-title">Filtres</div>
+        <div class="filter-row">
+          <input class="filter-input" id="filter-input" type="text" placeholder="🔍 Cerca per nom..." />
+          <select class="filter-select" id="type-filter">
+            <option value="">Tots els tipus</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Simulation -->
+      <div class="panel-section" id="sim-panel">
+        <div class="section-title">Simulació de ruta</div>
+        <div class="sim-controls">
+          <button class="sim-btn" id="sim-btn">▶ Simular ruta</button>
+          <div class="speed-row">
+            <span>Velocitat</span>
+            <input type="range" id="sim-speed" min="0.2" max="5" step="0.2" value="1" />
+            <span id="speed-label">1.0×</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="sim-progress"></div>
+          </div>
+          <div class="sim-stats">
+            <span>Recorregut: <strong><span id="sim-distance">0.00 km</span></strong></span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ── 3D Scene ────────────────────────────────────── -->
+    <main class="scene-wrap">
+      <canvas id="scene-canvas"></canvas>
+      <div class="scene-overlay">
+        <div class="scene-hint">🖱️ Botó esquerre: rotar · Dret: desplaçar · Roda: zoom</div>
+      </div>
+    </main>
+
+    <!-- ── Right Sidebar ──────────────────────────────── -->
+    <aside class="sidebar-right">
+
+      <!-- Tab bar -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-panel="stats">📊 KPIs</button>
+        <button class="tab-btn" data-panel="info">📋 Detalls</button>
+        <button class="tab-btn" data-panel="compare">⚖️ Comparar</button>
+      </div>
+
+      <div class="tabs-content">
+
+        <!-- Stats panel -->
+        <div class="tab-panel active" id="panel-stats">
+          <div id="kpi-cards">
+            <div class="empty-state" style="grid-column:1/-1">
+              <div class="empty-icon">📊</div>
+              <p>Carrega una mostra per veure les mètriques</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info / Detail panel -->
+        <div class="tab-panel" id="panel-info">
+          <div id="info-content">
+            <div class="empty-state">
+              <div class="empty-icon">🗺️</div>
+              <p>Carrega una mostra per veure els detalls</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compare panel -->
+        <div class="tab-panel" id="panel-compare">
+          <div style="margin-bottom:12px">
+            <div class="section-title">Mostra B</div>
+            <div id="compare-sample-list"></div>
+            <button class="compare-btn" id="compare-btn" style="margin-top:8px">⚖️ Comparar A vs B</button>
+          </div>
+          <div class="empty-state">
+            <div class="empty-icon">⚖️</div>
+            <p>Selecciona dues mostres i prem "Comparar A vs B"</p>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div><!-- /.app -->
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay">
+    <div class="spinner-wrap">
+      <div class="spinner"></div>
+      <p>Carregant dades...</p>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Main app -->
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>

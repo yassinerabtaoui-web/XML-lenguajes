@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<infraestructura id="TMB_BCN" nom="Metro de Barcelona" tipus="transport_public" any="2024">
+  <metadades>
+    <total_linies>12</total_linies>
+    <total_estacions>162</total_estacions>
+    <km_via>122.4</km_via>
+    <passatgers_dia>1100000</passatgers_dia>
+    <passatgers_any>402000000</passatgers_any>
+    <cost_bitllet_senzill_eur>2.40</cost_bitllet_senzill_eur>
+    <cost_t_usual_eur>42.50</cost_t_usual_eur>
+    <reduccion_co2_t_any>87500</reduccion_co2_t_any>
+  </metadades>
+  <linies>
+    <linia id="L1" color="#E3000B" nom="L1 Fondo - Hospital de Bellvitge">
+      <estacions>37</estacions>
+      <longitud_km>20.7</longitud_km>
+      <interval_min>3</interval_min>
+      <accessibilitat>total</accessibilitat>
+      <estacio_exemple>
+        <estacio id="E101">
+          <nom>Placa de Catalunya</nom>
+          <latitud>41.3870</latitud>
+          <longitud>2.1700</longitud>
+          <intercanvi>true</intercanvi>
+          <linies_intercanvi>L3 L6 L7</linies_intercanvi>
+          <ascensor>true</ascensor>
+          <accessibilitat>total</accessibilitat>
+        </estacio>
+        <estacio id="E102">
+          <nom>Universitat</nom>
+          <latitud>41.3839</latitud>
+          <longitud>2.1630</longitud>
+          <intercanvi>false</intercanvi>
+          <ascensor>true</ascensor>
+          <accessibilitat>total</accessibilitat>
+        </estacio>
+        <estacio id="E103">
+          <nom>Urgell</nom>
+          <latitud>41.3818</latitud>
+          <longitud>2.1540</longitud>
+          <intercanvi>false</intercanvi>
+          <ascensor>false</ascensor>
+          <accessibilitat>parcial</accessibilitat>
+        </estacio>
+      </estacio_exemple>
+    </linia>
+    <linia id="L3" color="#007A45" nom="L3 Zona Universitaria - Trinitat Nova">
+      <estacions>28</estacions>
+      <longitud_km>17.1</longitud_km>
+      <interval_min>4</interval_min>
+      <accessibilitat>parcial</accessibilitat>
+      <estacio_exemple>
+        <estacio id="E301">
+          <nom>Placa de Catalunya</nom>
+          <latitud>41.3870</latitud>
+          <longitud>2.1700</longitud>
+          <intercanvi>true</intercanvi>
+          <linies_intercanvi>L1 L6 L7</linies_intercanvi>
+          <ascensor>true</ascensor>
+          <accessibilitat>total</accessibilitat>
+        </estacio>
+        <estacio id="E302">
+          <nom>Liceu</nom>
+          <latitud>41.3813</latitud>
+          <longitud>2.1737</longitud>
+          <intercanvi>false</intercanvi>
+          <ascensor>false</ascensor>
+          <accessibilitat>cap</accessibilitat>
+        </estacio>
+        <estacio id="E303">
+          <nom>Drassanes</nom>
+          <latitud>41.3757</latitud>
+          <longitud>2.1763</longitud>
+          <intercanvi>false</intercanvi>
+          <ascensor>true</ascensor>
+          <accessibilitat>total</accessibilitat>
+        </estacio>
+      </estacio_exemple>
+    </linia>
+    <linia id="L5" color="#9B2FAE" nom="L5 Cornella - Vall d'Hebron">
+      <estacions>27</estacions>
+      <longitud_km>17.2</longitud_km>
+      <interval_min>4</interval_min>
+      <accessibilitat>total</accessibilitat>
+      <estacio_exemple>
+        <estacio id="E501">
+          <nom>Diagonal</nom>
+          <latitud>41.3940</latitud>
+          <longitud>2.1534</longitud>
+          <intercanvi>true</intercanvi>
+          <linies_intercanvi>L3</linies_intercanvi>
+          <ascensor>true</ascensor>
+          <accessibilitat>total</accessibilitat>
+        </estacio>
+        <estacio id="E502">
+          <nom>Verdaguer</nom>
+          <latitud>41.3993</latitud>
+          <longitud>2.1613</longitud>
+          <intercanvi>true</intercanvi>
+          <linies_intercanvi>L4</linies_intercanvi>
+          <ascensor>true</ascensor>
+          <accessibilitat>total</accessibilitat>
+        </estacio>
+      </estacio_exemple>
+    </linia>
+  </linies>
+  <elements>
+    <element id="EL01" tipus="hospital">
+      <nom>Hospital de la Vall d'Hebron</nom>
+      <latitud>41.4294</latitud>
+      <longitud>2.1481</longitud>
+      <llits>1100</llits>
+      <urgencies>true</urgencies>
+    </element>
+    <element id="EL02" tipus="hospital">
+      <nom>Hospital Clinic de Barcelona</nom>
+      <latitud>41.3888</latitud>
+      <longitud>2.1517</longitud>
+      <llits>800</llits>
+      <urgencies>true</urgencies>
+    </element>
+    <element id="EL03" tipus="escola">
+      <nom>UPC Campus Nord</nom>
+      <latitud>41.3892</latitud>
+      <longitud>2.1130</longitud>
+      <alumnes>9000</alumnes>
+      <tipus_centre>universitat</tipus_centre>
+    </element>
+    <element id="EL04" tipus="escola">
+      <nom>Universitat de Barcelona</nom>
+      <latitud>41.3851</latitud>
+      <longitud>2.1641</longitud>
+      <alumnes>63000</alumnes>
+      <tipus_centre>universitat</tipus_centre>
+    </element>
+    <element id="EL05" tipus="parc">
+      <nom>Parc de la Ciutadella</nom>
+      <latitud>41.3882</latitud>
+      <longitud>2.1872</longitud>
+      <area_ha>35.5</area_ha>
+      <arbres>3000</arbres>
+    </element>
+  </elements>
+</infraestructura>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruta id="R02" tipus="emergencia" nom="Ruta Emergència Hospital Clinic">
+  <metadades>
+    <distancia_km>6.2</distancia_km>
+    <durada_min>8</durada_min>
+    <dificultat>urgent</dificultat>
+    <vehicle>ambulancia</vehicle>
+    <velocitat_maxima_kmh>80</velocitat_maxima_kmh>
+    <velocitat_mitja_kmh>46</velocitat_mitja_kmh>
+    <prioritat>alta</prioritat>
+    <cost_operatiu_eur>42.5</cost_operatiu_eur>
+    <corredor_prioritari>true</corredor_prioritari>
+  </metadades>
+  <waypoints>
+    <wp id="W01" ordre="1">
+      <nom>Incident: Ronda Universitat</nom>
+      <latitud>41.3862</latitud>
+      <longitud>2.1640</longitud>
+      <altitud_m>57</altitud_m>
+      <tipus>incident</tipus>
+      <sirena>true</sirena>
+    </wp>
+    <wp id="W02" ordre="2">
+      <nom>Gran Via - Urgell</nom>
+      <latitud>41.3818</latitud>
+      <longitud>2.1536</longitud>
+      <altitud_m>55</altitud_m>
+      <tipus>interseccio</tipus>
+      <sirena>true</sirena>
+      <semafors_prioritat>true</semafors_prioritat>
+    </wp>
+    <wp id="W03" ordre="3">
+      <nom>Carrer Casanova</nom>
+      <latitud>41.3853</latitud>
+      <longitud>2.1491</longitud>
+      <altitud_m>60</altitud_m>
+      <tipus>segment</tipus>
+      <sirena>true</sirena>
+    </wp>
+    <wp id="W04" ordre="4">
+      <nom>Hospital Clinic - Urgencies</nom>
+      <latitud>41.3888</latitud>
+      <longitud>2.1517</longitud>
+      <altitud_m>62</altitud_m>
+      <tipus>fi</tipus>
+      <sirena>false</sirena>
+    </wp>
+  </waypoints>
+  <alertes>
+    <alerta wp_ref="W01">
+      <tipus>trafic_dens</tipus>
+      <descripcio>Hora punta, retards possibles a Passeig de Gracia</descripcio>
+      <severitat>mitja</severitat>
+    </alerta>
+    <alerta wp_ref="W02">
+      <tipus>obres</tipus>
+      <descripcio>Obres carril Gran Via - desviament actiu</descripcio>
+      <severitat>baixa</severitat>
+    </alerta>
+  </alertes>
+</ruta>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruta id="R01" tipus="ciclista" nom="Ruta Litoral Barcelona">
+  <metadades>
+    <distancia_km>18.4</distancia_km>
+    <durada_min>65</durada_min>
+    <dificultat>facil</dificultat>
+    <superfice>asfaltat</superfice>
+    <desnivell_positiu_m>120</desnivell_positiu_m>
+    <desnivell_negatiu_m>115</desnivell_negatiu_m>
+    <velocitat_mitja_kmh>17</velocitat_mitja_kmh>
+    <calories_estimades>480</calories_estimades>
+    <cost_bicicleta_eur>0</cost_bicicleta_eur>
+    <cost_transport_public_eur>2.40</cost_transport_public_eur>
+  </metadades>
+  <waypoints>
+    <wp id="W01" ordre="1">
+      <nom>Placa de Catalunya</nom>
+      <latitud>41.3870</latitud>
+      <longitud>2.1700</longitud>
+      <altitud_m>11</altitud_m>
+      <tipus>inici</tipus>
+    </wp>
+    <wp id="W02" ordre="2">
+      <nom>Arc de Triomf</nom>
+      <latitud>41.3907</latitud>
+      <longitud>2.1803</longitud>
+      <altitud_m>10</altitud_m>
+      <tipus>fita</tipus>
+    </wp>
+    <wp id="W03" ordre="3">
+      <nom>Parc Ciutadella</nom>
+      <latitud>41.3882</latitud>
+      <longitud>2.1872</longitud>
+      <altitud_m>8</altitud_m>
+      <tipus>parada</tipus>
+    </wp>
+    <wp id="W04" ordre="4">
+      <nom>Port Olympic</nom>
+      <latitud>41.3808</latitud>
+      <longitud>2.1960</longitud>
+      <altitud_m>5</altitud_m>
+      <tipus>parada</tipus>
+    </wp>
+    <wp id="W05" ordre="5">
+      <nom>Barceloneta Nord</nom>
+      <latitud>41.3790</latitud>
+      <longitud>2.1930</longitud>
+      <altitud_m>4</altitud_m>
+      <tipus>fita</tipus>
+    </wp>
+    <wp id="W06" ordre="6">
+      <nom>Platja Mar Bella</nom>
+      <latitud>41.4001</latitud>
+      <longitud>2.2120</longitud>
+      <altitud_m>3</altitud_m>
+      <tipus>parada</tipus>
+    </wp>
+    <wp id="W07" ordre="7">
+      <nom>Fòrum</nom>
+      <latitud>41.4085</latitud>
+      <longitud>2.2218</longitud>
+      <altitud_m>6</altitud_m>
+      <tipus>fi</tipus>
+    </wp>
+  </waypoints>
+  <segments>
+    <segment wp_inici="W01" wp_fi="W02">
+      <distancia_km>1.2</distancia_km>
+      <superfice>carril_bici</superfice>
+      <pendent_pct>0.5</pendent_pct>
+    </segment>
+    <segment wp_inici="W02" wp_fi="W03">
+      <distancia_km>0.8</distancia_km>
+      <superfice>carril_bici</superfice>
+      <pendent_pct>-0.2</pendent_pct>
+    </segment>
+    <segment wp_inici="W03" wp_fi="W04">
+      <distancia_km>2.1</distancia_km>
+      <superfice>passeig_maritim</superfice>
+      <pendent_pct>-0.8</pendent_pct>
+    </segment>
+    <segment wp_inici="W04" wp_fi="W05">
+      <distancia_km>1.5</distancia_km>
+      <superfice>passeig_maritim</superfice>
+      <pendent_pct>0</pendent_pct>
+    </segment>
+    <segment wp_inici="W05" wp_fi="W06">
+      <distancia_km>4.3</distancia_km>
+      <superfice>passeig_maritim</superfice>
+      <pendent_pct>0.3</pendent_pct>
+    </segment>
+    <segment wp_inici="W06" wp_fi="W07">
+      <distancia_km>1.8</distancia_km>
+      <superfice>carril_bici</superfice>
+      <pendent_pct>0.5</pendent_pct>
+    </segment>
+  </segments>
+</ruta>
